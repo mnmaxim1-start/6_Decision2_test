@@ -1,0 +1,280 @@
+{
+  "info": {
+    "_postman_id": "920df90d-d6b2-4a42-a71e-77b9a7ddebe5",
+    "name": "MISE-Тестовое задание",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "39476310"
+  },
+  "item": [
+    {
+      "name": "Успешное бронирование",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Роман\", \n    \"phone\": \"+79111234567\",\n    \"date\": \"2026-09-11\",\n    \"time\": \"14:00\",\n    \"guests\": 4\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://qa-booking-demo.vercel.app/api/booking",
+          "protocol": "https",
+          "host": [
+            "qa-booking-demo",
+            "vercel",
+            "app"
+          ],
+          "path": [
+            "api",
+            "booking"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Невалидный телефон (без учета российского формата)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Роман\", \n    \"phone\": \"09111234567\",\n    \"date\": \"2026-09-11\",\n    \"time\": \"14:00\",\n    \"guests\": 4\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://qa-booking-demo.vercel.app/api/booking",
+          "protocol": "https",
+          "host": [
+            "qa-booking-demo",
+            "vercel",
+            "app"
+          ],
+          "path": [
+            "api",
+            "booking"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Прошедшая дата бронирования",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Роман\", \n    \"phone\": \"+79111234567\",\n    \"date\": \"2026-09-08\",\n    \"time\": \"14:00\",\n    \"guests\": 4\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://qa-booking-demo.vercel.app/api/booking",
+          "protocol": "https",
+          "host": [
+            "qa-booking-demo",
+            "vercel",
+            "app"
+          ],
+          "path": [
+            "api",
+            "booking"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Отсутствует обязательное поле (name)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"phone\": \"+79111234567\",\n    \"date\": \"2026-09-11\",\n    \"time\": \"14:00\",\n    \"guests\": 4\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://qa-booking-demo.vercel.app/api/booking",
+          "protocol": "https",
+          "host": [
+            "qa-booking-demo",
+            "vercel",
+            "app"
+          ],
+          "path": [
+            "api",
+            "booking"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Некорректное количество гостей (13)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Роман\", \n    \"phone\": \"+79111234567\",\n    \"date\": \"2026-09-11\",\n    \"time\": \"14:00\",\n    \"guests\": 13\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://qa-booking-demo.vercel.app/api/booking",
+          "protocol": "https",
+          "host": [
+            "qa-booking-demo",
+            "vercel",
+            "app"
+          ],
+          "path": [
+            "api",
+            "booking"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Поле name в формате int",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": 333, \n    \"phone\": \"+79111234567\",\n    \"date\": \"2026-09-11\",\n    \"time\": \"14:00\",\n    \"guests\": 4\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://qa-booking-demo.vercel.app/api/booking",
+          "protocol": "https",
+          "host": [
+            "qa-booking-demo",
+            "vercel",
+            "app"
+          ],
+          "path": [
+            "api",
+            "booking"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Проверка на SQL-уязвимость (name)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Роман'\", \n    \"phone\": \"+79111234567\",\n    \"date\": \"2026-09-11\",\n    \"time\": \"14:00\",\n    \"guests\": 4\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://qa-booking-demo.vercel.app/api/booking",
+          "protocol": "https",
+          "host": [
+            "qa-booking-demo",
+            "vercel",
+            "app"
+          ],
+          "path": [
+            "api",
+            "booking"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Поле name с одним символом",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"М\", \n    \"phone\": \"+79111234567\",\n    \"date\": \"2026-09-11\",\n    \"time\": \"14:00\",\n    \"guests\": 4\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://qa-booking-demo.vercel.app/api/booking",
+          "protocol": "https",
+          "host": [
+            "qa-booking-demo",
+            "vercel",
+            "app"
+          ],
+          "path": [
+            "api",
+            "booking"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Пустые значения в полях",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"\", \n    \"phone\": \"\",\n    \"date\": \"\",\n    \"time\": \"\",\n    \"guests\": \"\" \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://qa-booking-demo.vercel.app/api/booking",
+          "protocol": "https",
+          "host": [
+            "qa-booking-demo",
+            "vercel",
+            "app"
+          ],
+          "path": [
+            "api",
+            "booking"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
